@@ -1,0 +1,109 @@
+/* 页面内容一整个区域container容器样式 */
+.container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+/* 右侧内容区域的（不包含侧边导航）container容器样式 */
+.main-content {
+  flex: 1;
+  background-color: #F0F7F3;
+  padding: 20px;
+  overflow: auto;
+}
+/* 右侧头部 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+/* 头部内容左边 */
+.header-left {
+  display: flex;
+  flex-direction: column;/*垂直排列*/
+  height: 100px;
+}
+/* 头部内容左边的段落 */
+.header-left p {
+  margin: 0;
+  font-size: 14px;
+  color: #999999;
+}
+/* 头部内容右边 */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;  /* 让每个span元素之间的间距为20px */
+}
+
+/* 导航标题样式以及涉及到的部分h3样式 */
+.nav-title {
+    font-size: 14px;
+    color: #999999;
+    margin-bottom: 15px;
+}
+
+/* 卡片容器 可以提取到公共样式中 */
+.cards-container {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+/* 卡片样式 */
+.card {
+  flex: 1;
+  min-width: 200px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+/* 卡片头部 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+/* 卡片图标 */
+.card-icon {
+  width: 24px;
+  height: 24px;
+}
+/* 卡片增长值 */
+.card-value {
+  font-size: 14px;
+  color: #4CAF50;
+  font-weight: 500;
+}
+/* 卡片内容 */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+/* 卡片数字 */
+.card-number {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333333;
+}
+/* 卡片名称 */
+.card-name {
+  margin: 0;
+  font-size: 14px;
+  color: #999999;
+}
