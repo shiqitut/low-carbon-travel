@@ -46,7 +46,6 @@ const route = useRoute()
 
 // 用户信息
 const userName = ref('')
-const userAvatar = ref('')
 
 // 从 localStorage 读取当前登录用户信息
 const loadCurrentUser = () => {

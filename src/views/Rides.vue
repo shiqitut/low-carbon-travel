@@ -12,6 +12,7 @@
       
       <div class="rides-content">
         <!-- 骑行记录列表 -->
+         <!-- <h1></h1> -->
         <div class="rides-list">
           <div v-if="rides.length === 0" class="empty-state">
             <p>暂无骑行记录</p>
