@@ -4,6 +4,10 @@ import { ref, onMounted, onUnmounted, watch } from 'vue'
 import SideNav from '../components/SideNav.vue'
 // 引入折线图组件
 import LineSeriesOption from '../ECharts/LineSeriesOption.vue'
+// 引入饼图组件
+import Pie from '../ECharts/Pie.vue'
+// 引入柱状图组件
+import Bar from '../ECharts/Bar.vue'
 // 引入echarts
 import * as echarts from 'echarts/core'
 
@@ -155,17 +159,115 @@ const carbonChartOption = ref({
 watch(() => chartDates.value, (newDates) => {
   ;(carbonChartOption.value.xAxis as { type: string; boundaryGap: boolean; data: string[]; axisLine: object; axisLabel: object }).data = newDates
 }, { deep: true })
+
+// 车辆类型分布饼图配置
+const totalVehicles = 12847
+const pieChartOption = ref({
+  tooltip: {
+    trigger: 'item',
+    formatter: function(params: any) {
+      const count = Math.round(params.value / 100 * totalVehicles)
+      return `${params.name}<br/>${count} 辆`
+    }
+  },
+  series: [
+    {
+      type: 'pie',
+      radius: ['40%', '60%'],
+      data: [
+        { value: 53.2, name: '共享单车' },
+        { value: 35.2, name: '共享电车' },
+        { value: 11.6, name: '电动助力车' }
+      ],
+      label: {
+        show: false
+      },
+      labelLine: {
+        show: false
+      },
+      itemStyle: {
+        color: function(params: any) {
+          const colors = ['#4CAF50', '#81C784', '#A5D6A7']
+          return colors[params.dataIndex]
+        }
+      }
+    }
+  ]
+})
+
+// 24小时使用热度分布柱状图配置
+const hourChartOption = ref({
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: {
+      type: 'shadow'
+    }
+  },
+  grid: {
+    left: '3%',
+    right: '4%',
+    bottom: '3%',
+    top: '10%',
+    containLabel: true
+  },
+  xAxis: {
+    type: 'category',
+    data: ['0时', '2时', '4时', '6时', '8时', '10时', '12时', '14时', '16时', '18时', '20时', '22时'],
+    axisLine: {
+      lineStyle: {
+        color: '#E0E0E0'
+      }
+    },
+    axisLabel: {
+      color: '#999999'
+    }
+  },
+  yAxis: {
+    type: 'value',
+    axisLine: {
+      show: false
+    },
+    axisTick: {
+      show: false
+    },
+    splitLine: {
+      lineStyle: {
+        color: '#F0F0F0'
+      }
+    },
+    axisLabel: {
+      color: '#999999'
+    }
+  },
+  series: [
+    {
+      name: '共享单车',
+      type: 'bar',
+      data: [120, 80, 60, 750, 2000, 1600, 1400, 1200, 1900, 2600, 1800, 1100],
+      itemStyle: {
+        color: '#4CAF50'
+      }
+    },
+    {
+      name: '共享电车',
+      type: 'bar',
+      data: [100, 60, 40, 500, 1500, 1200, 1100, 900, 1600, 2200, 1500, 900],
+      itemStyle: {
+        color: '#81C784'
+      }
+    }
+  ]
+})
 </script>
 <template>
-
   <div class="container">
     <SideNav/>
     <div class="main-content">
       <!-- 头部信息渲染 -->
       <div class="header">
         <div class="header-left">
-          <!-- <h1>实时监控概览</h1> -->
-          <h3 class="nav-title" style="color:black;">实时监控概览</h3>
+          <!-- <h2>实时监控概览</h2> -->
+          <h2 class="nav-title" style="color: black; font-size: 20px; margin-bottom: 10px;">实时监控概览</h2>
           <p>数据更新于：<span>{{ currentTime }}</span></p>
         </div>
         <div class="header-right">
@@ -220,36 +322,57 @@ watch(() => chartDates.value, (newDates) => {
             </div>
           </div>
           <div class="chart-content vehicle-distribution">
-            <!-- 这里可以添加饼图 -->
-            <div class="vehicle-stats">
-              <div class="stat-item">
-                <span class="stat-color bike"></span>
-                <span class="stat-name">共享单车</span>
-                <div class="stat-bar">
-                  <div class="stat-progress" style="width: 53.2%"></div>
-                </div>
-                <span class="stat-value">53.2%</span>
+            <div class="vehicle-chart-container">
+              <!-- 饼图 -->
+              <div class="pie-container">
+                <Pie :chart-option="pieChartOption"/>
               </div>
-              <div class="stat-item">
-                <span class="stat-color ebike"></span>
-                <span class="stat-name">共享电车</span>
-                <div class="stat-bar">
-                  <div class="stat-progress" style="width: 35.2%"></div>
+              <!-- 图例和数据 -->
+              <div class="vehicle-stats">
+                <div class="stat-item">
+                  <span class="stat-color bike"></span>
+                  <span class="stat-name">共享单车</span>
+                  <div class="stat-bar">
+                    <div class="stat-progress" style="width: 53.2%"></div>
+                  </div>
+                  <span class="stat-value">53.2%</span>
                 </div>
-                <span class="stat-value">35.2%</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-color scooter"></span>
-                <span class="stat-name">电动助力车</span>
-                <div class="stat-bar">
-                  <div class="stat-progress" style="width: 11.6%"></div>
+                <div class="stat-item">
+                  <span class="stat-color ebike"></span>
+                  <span class="stat-name">共享电车</span>
+                  <div class="stat-bar">
+                    <div class="stat-progress" style="width: 35.2%"></div>
+                  </div>
+                  <span class="stat-value">35.2%</span>
                 </div>
-                <span class="stat-value">11.6%</span>
+                <div class="stat-item">
+                  <span class="stat-color scooter"></span>
+                  <span class="stat-name">电动助力车</span>
+                  <div class="stat-bar">
+                    <div class="stat-progress" style="width: 11.6%"></div>
+                  </div>
+                  <span class="stat-value">11.6%</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+<!-- 24小时骑行对比区域 -->
+ <!-- 样式复用即可 -->
+  <div class="charts-container">
+    <div class="chart-card hour-chart">
+      <div class="chart-header">
+        <div class="chart-title">
+          <h3>24小时使用热度分布</h3>
+          <p>共享单车 vs 共享电车骑行频次</p>
+        </div>
+      </div>
+      <div class="chart-content">
+        <Bar :chart-option="hourChartOption"/>
+      </div>
+    </div>
+  </div>
     </div>
   </div>
 </template>
@@ -279,125 +402,6 @@ watch(() => chartDates.value, (newDates) => {
 .date {
   color: #999999;
   font-size: 14px;
-}
-
-/* 图表容器 */
-.charts-container {
-  display: flex;
-  gap: 20px;
-  margin-top: 20px;
-}
-
-.chart-card {
-  background-color: #ffffff;
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.carbon-chart {
-  flex: 2;
-}
-
-.vehicle-chart {
-  flex: 1;
-  min-width: 300px;
-}
-
-.chart-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20px;
-}
-
-.chart-title h3 {
-  margin: 0 0 5px 0;
-  font-size: 16px;
-  color: #333333;
-  font-weight: bold;
-}
-
-.chart-title p {
-  margin: 0;
-  font-size: 12px;
-  color: #999999;
-}
-
-.chart-total {
-  font-size: 14px;
-  color: #4CAF50;
-  font-weight: 500;
-}
-
-.chart-content {
-  height: 300px;
-}
-
-/* 车辆类型分布统计 */
-.vehicle-distribution {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.vehicle-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.stat-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.stat-color {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
-}
-
-.stat-color.bike {
-  background-color: #4CAF50;
-}
-
-.stat-color.ebike {
-  background-color: #81C784;
-}
-
-.stat-color.scooter {
-  background-color: #A5D6A7;
-}
-
-.stat-name {
-  flex: 0 0 80px;
-  font-size: 14px;
-  color: #666666;
-}
-
-.stat-bar {
-  flex: 1;
-  height: 8px;
-  background-color: #F0F0F0;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.stat-progress {
-  height: 100%;
-  background-color: #4CAF50;
-  border-radius: 4px;
-  transition: width 0.3s ease;
-}
-
-.stat-value {
-  flex: 0 0 50px;
-  font-size: 14px;
-  color: #333333;
-  font-weight: 500;
-  text-align: right;
 }
 
 </style>

@@ -1,3 +1,4 @@
+<!-- 折线图组件 -->
 <template>
   <!-- 碳减排趋势分析图表容器 -->
   <div ref="chartRef" class="carbon-line-chart"></div>

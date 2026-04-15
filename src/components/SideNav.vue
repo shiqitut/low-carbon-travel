@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
-// 获取当前路由
+// 获取当前路由路径
 const route = useRoute();
 // 定义侧边栏数据进行导航
 const navLinks = [
-  { name: '首页总览', icon: '/src/assets/icon/home.png', path: '/manage' },
-  { name: '车辆分布', icon: '/src/assets/icon/vehicle.png', path: '/vehicle-distribution‌' },
-  { name: '里程统计', icon: '/src/assets/icon/mileage.png', path: '/mileage-statistics‌' },
-  { name: '碳排放分析', icon: '/src/assets/icon/carbon.png', path: '/carbon-emission-analysis‌' },
-  { name: '用户行为分析', icon: '/src/assets/icon/user.png', path: '/user-behavior-analysis‌' }
+  { name: '首页总览', icon: '/src/assets/icon/home.png', path: '/manager' },
+  { name: '车辆分布', icon: '/src/assets/icon/vehicle.png', path: '/vehicle-distribution' },
+//   { name: '里程统计', icon: '/src/assets/icon/mileage.png', path: '/mileage-statistics' },
+  { name: '碳排放分析', icon: '/src/assets/icon/carbon.png', path: '/carbon-emission-analysis' },
+  { name: '用户行为分析', icon: '/src/assets/icon/user.png', path: '/user-behavior-analysis' }
 ];
 // 查看理由是否是当前页面
 const isActiveLink = (linkPath: string) => {
@@ -21,11 +21,11 @@ const isActiveLink = (linkPath: string) => {
             <img class="logo-icon" src="/src/assets/icon/green.png" alt="Logo" />
             <div class="title">
                 <p>低碳出行</p>
-                <span>可视化平台</span>
+                <span>保护环境</span>
             </div>
         </div>
         <div class="nav-item">
-            <h3 class="nav-title">主要功能</h3>
+            <h2 class="nav-title">主要功能</h2>
             <ul class="nav-links">
                 <li v-for="link in navLinks" :key="link.path">
                     <a :href="link.path" class="nav-link" :class="{ 'active': isActiveLink(link.path) }">
@@ -37,7 +37,7 @@ const isActiveLink = (linkPath: string) => {
             </ul>
         </div>
         <div class="data">
-            <h3 class="nav-title">数据统计</h3>
+            <h2 class="nav-title">数据统计</h2>
             <!-- <div class="stat-item"> -->
                 <!-- <div class="stat-label">今日骑行</div> -->
                 <div class="nav-title" style="margin-left: 8px;">今日骑行 
@@ -51,7 +51,7 @@ const isActiveLink = (linkPath: string) => {
         <div class="admin-section">
             <img src="/src/assets/icon/manager.png" alt="" class="admin-icon" style="margin-top: 12px;">
             <div>
-                <h3 class="nav-title" style="margin-bottom: 0;color: white;">管理员</h3>
+                <h2 class="nav-title" style="margin-bottom: 0;color: white;">管理员</h2>
                 <span class="nav-title">实时更新中</span>
             </div>
             <span class="active-indicator"></span>
@@ -61,7 +61,7 @@ const isActiveLink = (linkPath: string) => {
 <style scoped>
 .side-nav {
     width: 200px;
-    height:100vh;
+    height: 100%;
     background-color: #001529;
     padding: 20px;
     color: #FFFFFF;
